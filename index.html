@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>For Varshini ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+        }
+
+        h1 {
+            margin-top: 120px;
+            font-size: 45px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 22px;
+            margin: 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background-color: white;
+            color: #ff4d88;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .rose {
+            position: absolute;
+            width: 40px;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .poem {
+            margin: 50px auto;
+            width: 70%;
+            font-size: 22px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div id="main">
+    <h1>Varshini Kausthub 💖<br><br>Will you be my Valentine?</h1>
+    <button onclick="yes()">Yes ❤️</button>
+    <button onclick="no()">No 😏</button>
+</div>
+
+<script>
+
+function yes() {
+    document.getElementById("main").innerHTML = `
+        <h1>Happy Valentine's Day, My Love ❤️</h1>
+        <div class="poem">
+            From the moment you walked into my life,<br>
+            everything changed in the most beautiful way.<br><br>
+            You are my calm in chaos,<br>
+            my strength when I feel weak,<br>
+            my happiness on the darkest days.<br><br>
+            Varshini, you are not just my Valentine —<br>
+            you are the love of my life.<br><br>
+            Every dream feels possible with you beside me,<br>
+            and every future I imagine has you in it.<br><br>
+            I choose you. Today. Tomorrow. Always.
+        </div>
+    `;
+    startConfetti();
+    createRoses();
+}
+
+function no() {
+    document.getElementById("main").innerHTML = `
+        <h1>You have no choice 😌💘<br><br>Yes or Yes?</h1>
+        <button onclick="yes()">Yes ❤️</button>
+        <button onclick="yes()">Yes 😍</button>
+    `;
+}
+
+function createRoses() {
+    for (let i = 0; i < 20; i++) {
+        let rose = document.createElement("img");
+        rose.src = "https://cdn-icons-png.flaticon.com/512/616/616408.png";
+        rose.className = "rose";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(rose);
+    }
+}
+
+/* Confetti */
+function startConfetti() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confetti = [];
+
+    for (let i = 0; i < 150; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 6 + 2,
+            color: "hsl(" + Math.random() * 360 + ",100%,50%)"
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < confetti.length; i++) {
+            let c = confetti[i];
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            ctx.fillStyle = c.color;
+            ctx.fill();
+            c.y += 2;
+            if (c.y > canvas.height) {
+                c.y = -10;
+                c.x = Math.random() * canvas.width;
+            }
+        }
+    }
+
+    setInterval(draw, 20);
+}
+
+</script>
+
+</body>
+</html>
